@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petar – Portfolio</title>
+  <meta name="description" content="Portfolio – web dizajn i razvoj" />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --text: #e5e7eb;
+      --muted: #a5adbb;
+      --brand: #7c3aed; /* ljubičasta */
+      --accent: #22d3ee; /* cijan */
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,0.25), transparent 60%),
+      radial-gradient(900px 500px at 120% 20%, rgba(34,211,238,0.18), transparent 55%), var(--bg); color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial;
+      scroll-behavior:smooth}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Layout */
+    .container{max-width:1100px; margin-inline:auto; padding:0 1.2rem}
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(10px); background:rgba(11,12,16,0.6); border-bottom:1px solid var(--border)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem; font-weight:700}
+    .logo{width:34px;height:34px; border-radius:10px; background:linear-gradient(135deg,var(--brand),var(--accent)); box-shadow:var(--shadow)}
+    .links{display:flex; align-items:center; gap:1.2rem}
+    .links a{font-size:.95rem; color:var(--muted)}
+    .links a:hover{color:var(--text)}
+    .btn{padding:.7rem 1rem; border:1px solid var(--border); border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); color:var(--text); box-shadow:var(--shadow); cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Sections */
+    section{padding:4.5rem 0}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:2rem}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--muted); border:1px solid var(--border); padding:.35rem .6rem; border-radius:999px}
+    .title{font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.1; margin:.8rem 0 1rem}
+    .subtitle{font-size:1.05rem; color:var(--muted); max-width:60ch}
+    .cta{display:flex; gap:.8rem; margin-top:1.2rem}
+    .cta .primary{background:linear-gradient(135deg,var(--brand),var(--accent)); border:none}
+
+    .hero-art{aspect-ratio:1/1; border-radius:24px; border:1px solid var(--border); background:radial-gradient(80% 80% at 30% 20%, rgba(124,58,237,.35), transparent), linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); position:relative; overflow:hidden}
+    .blob{position:absolute; inset:auto; width:220px; height:220px; border-radius:50%; filter:blur(30px); opacity:.5}
+    .b1{background:var(--brand); bottom:-40px; left:-40px}
+    .b2{background:var(--accent); top:-30px; right:-30px}
+
+    /* About */
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:2rem}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:1.2rem}
+    .avatar{width:120px; height:120px; border-radius:20px; background:linear-gradient(135deg,#1f2937,#111827); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:700}
+    .muted{color:var(--muted)}
+
+    /* Skills */
+    .chips{display:flex; flex-wrap:wrap; gap:.6rem}
+    .chip{border:1px solid var(--border); padding:.45rem .7rem; border-radius:999px; font-size:.9rem; background:rgba(255,255,255,.04)}
+
+    /* Projects */
+    .projects{display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem}
+    .project{background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column}
+    .project .thumb{aspect-ratio:16/10; background:linear-gradient(135deg, rgba(124,58,237,.25), rgba(34,211,238,.2)); border-bottom:1px solid var(--border)}
+    .project h3{margin:.9rem 1rem 0}
+    .project p{margin:.5rem 1rem 1rem; color:var(--muted)}
+    .project .actions{display:flex; gap:.6rem; padding:0 1rem 1rem}
+
+    /* Contact */
+    form{display:grid; gap:.8rem}
+    input, textarea{width:100%; padding:.9rem 1rem; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text)}
+
+    footer{padding:2rem 0; border-top:1px solid var(--border); color:var(--muted); text-align:center}
+
+    /* Utilities */
+    .section-title{font-size:1.6rem; margin:0 0 1rem}
+    .row{display:flex; align-items:center; gap:1rem}
+    .between{display:flex; align-items:center; justify-content:space-between}
+
+    /* Reveal animations */
+    [data-reveal]{opacity:0; transform:translateY(12px); transition:.6s ease}
+    .revealed{opacity:1; transform:none}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 600px){
+      .links{display:none}
+      .projects{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <a href="#home" aria-label="Početna">Petar</a>
+      </div>
+      <nav class="links" aria-label="Glavna navigacija">
+        <a href="#about">O meni</a>
+        <a href="#skills">Vještine</a>
+        <a href="#projects">Projekti</a>
+        <a href="#contact">Kontakt</a>
+        <a class="btn" href="#" id="cvBtn">Preuzmi CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Dostupan za projekte • Web dizajn & razvoj</span>
+        <h1 class="title" data-reveal>
+          Zdravo, ja sam <span style="background:linear-gradient(135deg,var(--brand),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent">Petar</span>.
+        </h1>
+        <p class="subtitle" data-reveal>
+          Frontend developer i UI/UX dizajner. Gradim brze, pristupačne i elegantne web stranice koristeći moderne tehnologije.
+        </p>
+        <div class="cta" data-reveal>
+          <a class="btn primary" href="#projects">Pogledaj projekte</a>
+          <a class="btn" href="#contact">Kontakt</a>
+        </div>
+        <div class="row" style="margin-top:1rem" aria-label="Socijalni linkovi">
+          <a class="btn" href="https://github.com/PetarMarincic" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/petar-marinčić-7ab786380" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:email@domena.com">email@domena.com</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="grid-2">
+        <div class="card" data-reveal>
+          <div class="row">
+            <div class="avatar">👋</div>
+            <div>
+              <h2 class="section-title" style="margin:0">O meni</h2>
+              <p class="muted" style="margin:.2rem 0 0">Zanat, fokus i vrijednosti</p>
+            </div>
+          </div>
+          <p style="margin-top:1rem" class="muted">
+            Hej! Ja sam <strong>Petar</strong>, specijalizovan za moderne frontend stackove (React/Next.js), performanse i pristupačnost. Volim čist dizajn, skalabilne komponente i odličan UX.
+          </p>
+          <div class="chips" style="margin-top:.8rem">
+            <span class="chip">📍 Uskoplje</span>
+            <span class="chip">🌐 Remote/Hybrid</span>
+            <span class="chip">🕒 Freelance</span>
+          </div>
+        </div>
+        <div class="card" data-reveal>
+          <h3 style="margin-top:0">Istaknuta postignuća</h3>
+          <ul class="muted">
+            <li>+50% brže učitavanje sajta kroz optimizaciju imagea i code-splitting</li>
+            <li>Redizajn e-commerce-a → +18% konverzija</li>
+            <li>Vođenje dizajn sistema sa 40+ reusabilnih komponenti</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Vještine</h2>
+      <div class="chips" data-reveal>
+        <span class="chip">HTML5</span>
+        <span class="chip">CSS3 / Tailwind</span>
+        <span class="chip">JavaScript (ES202x)</span>
+        <span class="chip">Git / GitHub</span>
+        <span class="chip">UI/UX</span>
+        <span class="chip">Testing</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="between">
+        <h2 class="section-title">Projekti</h2>
+        <a class="btn" href="https://github.com/username?tab=repositories" target="_blank" rel="noopener">Svi projekti →</a>
+      </div>
+      <div class="projects">
+        <!-- Projekt 1 -->
+        <article class="project" data-reveal>
+          <div class="thumb" role="img" aria-label="Snimak ekrana projekta 1"></div>
+          <h3>Portfolio</h3>
+          <p>Brz i SEO-friendly portfolio sa SSR, optimizacijom slika i pristupačnošću.</p>
+          <div class="actions">
+            <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+        <!-- Projekt 2 -->
+        <article class="project" data-reveal>
+          <div class="thumb" role="img" aria-label="Snimak ekrana projekta 2"></div>
+          <h3>E‑commerce UI Kit</h3>
+          <p>Dizajn sistem sa 40+ komponenata, integrisan sa Tailwind i Radix.</p>
+          <div class="actions">
+            <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+        <!-- Projekt 3 -->
+        <article class="project" data-reveal>
+          <div class="thumb" role="img" aria-label="Snimak ekrana projekta 3"></div>
+          <h3>SaaS Dashboard</h3>
+          <p>Interaktivan dashboard sa chartovima, auth-om i tamnom temom.</p>
+          <div class="actions">
+            <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Kontakt</h2>
+      <div class="grid-2">
+        <div class="card" data-reveal>
+          <p class="muted">Slobodno mi piši – odgovaram u pravilu u roku od 24h.</p>
+          <form id="contactForm" autocomplete="on">
+            <input type="text" id="name" name="name" placeholder="Vaše ime" required>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+            <textarea id="message" name="message" rows="5" placeholder="Poruka" required></textarea>
+            <button type="submit" class="btn primary">Pošalji</button>
+          </form>
+        </div>
+        <div class="card" data-reveal>
+          <h3 style="margin-top:0">Detalji</h3>
+          <p class="muted">Email: <a href="mailto:email@domena.com">marincix123@gmail.com</a></p>
+          <p class="muted">LinkedIn: <a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener">/in/username</a></p>
+          <p class="muted">GitHub: <a href="https://github.com/username" target="_blank" rel="noopener">@PetarMarincic</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Petar • Sva prava zadržana</div>
+  </footer>
+
+  <script>
+    // Godina u footeru
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // "Preuzmi CV" – zamijeni putanjom do tvog PDF-a
+    document.getElementById('cvBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const cvUrl = '#'; // ← postavi npr. '/cv.pdf'
+      if(cvUrl === '#'){
+        alert('Dodaj putanju do svog CV-a u skripti (var cvUrl).');
+      }else{
+        window.open(cvUrl, '_blank');
+      }
+    });
+
+    // Mailto konstruktor za formu (radi bez backend-a)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const to = 'email@domena.com'; // ← zamijeni svojim emailom
+      const subject = encodeURIComponent('Upit sa portfolio sajta');
+      const body = encodeURIComponent(`Ime: ${name}\nEmail: ${email}\n\nPoruka:\n${message}`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    // Reveal animacije (IntersectionObserver)
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('revealed'); } });
+    }, {threshold: .1});
+    document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
